@@ -1,0 +1,434 @@
+/* viewer.css · visualizador de fotos "Noite Estrelada"
+   A foto flutua num céu escurecido; a legenda é uma plaquinha de museu em papel. */
+
+.vw {
+  --vw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --vw-strip-h: 112px;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  color: var(--text, #eef1f8);
+  font-family: var(--f-display, Georgia, serif);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: contain;
+}
+.vw[hidden] { display: none; }
+
+/* ---------- fundo: o céu fica atrás, escurecido ---------- */
+.vw-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 50% 42%, rgba(33, 71, 160, 0.20) 0%, rgba(33, 71, 160, 0) 70%),
+    radial-gradient(140% 120% at 50% 45%, rgba(7, 19, 46, 0.94) 25%, rgba(3, 8, 22, 0.985) 100%);
+  opacity: 0;
+  transition: opacity .45s var(--vw-ease);
+}
+.vw-glow {
+  position: absolute;
+  left: 50%; top: 46%;
+  width: min(90vw, 1100px); aspect-ratio: 1.4;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(251, 234, 160, 0.10), rgba(107, 155, 224, 0.06) 55%, rgba(8, 22, 52, 0) 100%);
+  pointer-events: none;
+}
+.vw.is-open .vw-backdrop { opacity: 1; }
+.vw.is-closing .vw-backdrop { opacity: 0; transition-duration: .42s; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+.vw.is-dragging .vw-backdrop { transition: none; }
+
+/* ---------- palco e quadro ---------- */
+.vw-stage {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vw-frame {
+  position: absolute;
+  margin: 0;
+  will-change: transform;
+  transform-origin: 50% 50%;
+  cursor: zoom-in;
+}
+.vw-frame.is-leaving { pointer-events: none; }
+.vw-zoom {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.vw-zoom.is-anim { transition: transform .4s var(--vw-ease); }
+.vw-kb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--prussian, #0f2a63);
+  box-shadow:
+    0 0 0 1px rgba(251, 234, 160, 0.10),
+    0 40px 90px -30px rgba(0, 0, 0, 0.85),
+    0 0 120px -20px rgba(107, 155, 224, 0.22);
+}
+.vw-kb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.vw-ph { filter: blur(12px); transform: scale(1.06); transition: opacity .3s linear .45s; }
+.vw-img { opacity: 0; transition: opacity .55s var(--vw-ease); }
+.vw-frame.is-loaded .vw-img { opacity: 1; }
+.vw-frame.is-loaded .vw-ph { opacity: 0; }
+.vw-frame.is-instant .vw-img, .vw-frame.is-instant .vw-ph { transition: none; }
+
+.vw.is-zoomed .vw-frame.is-current { cursor: grab; }
+.vw.is-zoomed .vw-kb { border-radius: 0; }
+.vw.is-dragging .vw-frame.is-current { cursor: grabbing; }
+
+/* Ken Burns na apresentação */
+.vw.is-playing .vw-frame.is-current .vw-kb > img { animation: vw-kb-a 5.4s cubic-bezier(0.33, 0, 0.67, 1) both; }
+.vw.is-playing .vw-frame.is-current[data-kb="b"] .vw-kb > img { animation-name: vw-kb-b; }
+.vw.is-playing .vw-frame.is-leaving .vw-kb > img { transform: scale(1.07); }
+@keyframes vw-kb-a { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-1.2%, -1%); } }
+@keyframes vw-kb-b { from { transform: scale(1.02) translate(0.8%, 0.6%); } to { transform: scale(1.09) translate(-0.6%, 1%); } }
+.vw.is-playing .vw-frame.is-current .vw-ph { animation: none; }
+
+/* a miniatura de origem "sai" do álbum enquanto a foto voa */
+.vw-lifted { opacity: 0 !important; transition: none !important; }
+
+/* ---------- elementos de interface (entram depois da foto) ---------- */
+.vw-top, .vw-nav, .vw-plaque, .vw-strip {
+  opacity: 0;
+  transition: opacity .45s var(--vw-ease), transform .6s var(--vw-ease), visibility .45s;
+}
+.vw.is-open .vw-top, .vw.is-open .vw-nav, .vw.is-open .vw-strip { opacity: 1; transition-delay: .16s; }
+.vw.is-open .vw-plaque { opacity: 1; transform: none; transition-delay: .26s; }
+.vw.is-closing .vw-top, .vw.is-closing .vw-nav, .vw.is-closing .vw-plaque, .vw.is-closing .vw-strip { opacity: 0; transition-duration: .18s; transition-delay: 0s; }
+
+.vw.is-zoomed .vw-nav, .vw.is-zoomed .vw-plaque, .vw.is-zoomed .vw-strip,
+.vw.is-chrome-hidden .vw-top, .vw.is-chrome-hidden .vw-nav, .vw.is-chrome-hidden .vw-plaque, .vw.is-chrome-hidden .vw-strip,
+.vw.is-dragging .vw-nav, .vw.is-dragging .vw-plaque {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition-delay: 0s !important;
+}
+.vw.is-chrome-hidden .vw-top, .vw.is-chrome-hidden .vw-plaque { visibility: hidden; }
+.vw.is-single .vw-nav, .vw.is-single .vw-strip, .vw.is-single .vw-play { display: none; }
+
+/* barra superior */
+.vw-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(16px, 2.6vw, 36px) 0;
+  pointer-events: none;
+}
+.vw-top > * { pointer-events: auto; }
+.vw-count {
+  margin: 0;
+  font-size: var(--t-sm, .9375rem);
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-variant-numeric: oldstyle-nums;
+  color: var(--text-soft, #b8c4e0);
+  letter-spacing: .01em;
+}
+.vw-actions { display: flex; align-items: center; gap: 6px; }
+
+.vw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(185, 205, 240, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 22, 52, 0.5);
+  color: var(--text, #eef1f8);
+  font: inherit;
+  font-size: var(--t-sm, .9375rem);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .2s, border-color .25s, background .25s, transform .3s var(--vw-ease);
+}
+.vw-btn svg { width: 20px; height: 20px; flex: none; }
+.vw-btn--txt { padding: 0 16px 0 13px; }
+.vw-btn:hover { color: var(--halo, #fbeaa0); border-color: rgba(251, 234, 160, 0.45); background: rgba(15, 42, 99, 0.65); }
+.vw-btn:active { transform: scale(.95); }
+.vw-close { margin-left: 6px; }
+.vw-play .vw-ico-pause, .vw-play svg + svg { display: none; }
+.vw.is-playing .vw-play svg:first-child { display: none; }
+.vw.is-playing .vw-play svg + svg { display: block; }
+.vw.is-playing .vw-play { color: var(--star, #f5c93a); border-color: rgba(245, 201, 58, 0.5); }
+.vw-info[aria-expanded="true"] { color: var(--halo, #fbeaa0); }
+
+/* barra de progresso da apresentação */
+.vw-progress {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.vw.is-playing .vw-progress { opacity: 1; }
+.vw-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(245, 201, 58, 0), var(--star, #f5c93a) 70%, var(--halo, #fbeaa0));
+  box-shadow: 0 0 12px rgba(245, 201, 58, .7);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.vw-progress span.is-run { animation: vw-progress 4s linear forwards; }
+@keyframes vw-progress { to { transform: scaleX(1); } }
+
+/* setas */
+.vw-nav {
+  position: absolute;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(185, 205, 240, 0.16);
+  border-radius: 50%;
+  background: rgba(8, 22, 52, 0.45);
+  color: var(--text, #eef1f8);
+  cursor: pointer;
+  transition: opacity .45s var(--vw-ease), color .2s, border-color .25s, background .25s;
+}
+.vw-nav svg { width: 24px; height: 24px; transition: transform .35s var(--vw-ease); }
+.vw-prev { left: clamp(16px, 2.2vw, 32px); }
+.vw-next { right: clamp(16px, 2.2vw, 32px); }
+.vw-nav:hover { color: var(--halo, #fbeaa0); border-color: rgba(251, 234, 160, 0.5); background: rgba(15, 42, 99, 0.7); }
+.vw-prev:hover svg { transform: translateX(-3px); }
+.vw-next:hover svg { transform: translateX(3px); }
+.vw-nav:active svg { transform: scale(.9); }
+
+/* ---------- plaquinha de museu ---------- */
+.vw-plaque {
+  position: absolute;
+  right: clamp(24px, 2.8vw, 44px);
+  bottom: var(--vw-strip-h);
+  width: 316px;
+  max-height: calc(100% - 200px);
+  overflow: auto;
+  transform: translateY(10px);
+  color: var(--paper-ink, #2a1f14);
+  background:
+    radial-gradient(130% 90% at 0% 0%, rgba(255, 250, 232, .75), rgba(255, 250, 232, 0) 60%),
+    linear-gradient(160deg, #f3e9cc, var(--paper, #efe3c2) 55%, #e4d4ab);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .5) inset,
+    0 0 0 1px rgba(42, 31, 20, .08) inset,
+    0 26px 60px -24px rgba(0, 0, 0, .8),
+    0 6px 16px -8px rgba(0, 0, 0, .5);
+  scrollbar-width: thin;
+}
+.vw-plaque::before, .vw-plaque::after {
+  /* parafusinhos de latão, como nas etiquetas de museu */
+  content: "";
+  position: absolute;
+  top: 10px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6d98a, #a8741f 70%);
+  box-shadow: 0 1px 1px rgba(42, 31, 20, .35);
+}
+.vw-plaque::before { left: 10px; }
+.vw-plaque::after { right: 10px; }
+.vw-plaque-in { padding: 26px 26px 18px; }
+.vw-album {
+  margin: 0 0 4px;
+  font-family: var(--f-hand, cursive);
+  font-size: 1.4rem;
+  line-height: 1.1;
+  color: #8a4f12;
+}
+.vw-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.12;
+  font-style: italic;
+  font-weight: 560;
+  color: var(--paper-ink, #2a1f14);
+  overflow-wrap: anywhere;
+}
+.vw-desc {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(42, 31, 20, .82);
+  overflow-wrap: anywhere;
+}
+.vw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 16px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid rgba(42, 31, 20, .2);
+  font-size: .8125rem;
+  line-height: 1.4;
+  font-variant-numeric: oldstyle-nums;
+  color: rgba(42, 31, 20, .68);
+}
+.vw-date { font-style: italic; }
+.vw-pos { margin-left: auto; }
+.vw-album[hidden], .vw-desc[hidden], .vw-date[hidden] { display: none; }
+
+.vw.is-plaque-closed .vw-plaque { opacity: 0 !important; transform: translateX(28px); visibility: hidden; pointer-events: none; transition-delay: 0s; }
+
+/* ---------- filmstrip ---------- */
+.vw-strip {
+  position: absolute;
+  left: 100px;
+  right: 100px;
+  bottom: 18px;
+  height: 76px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  overscroll-behavior-x: contain;
+}
+.vw-strip::-webkit-scrollbar { display: none; }
+.vw-strip-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  height: 100%;
+  padding: 0 45%;
+}
+.vw-thumb {
+  position: relative;
+  flex: none;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--prussian, #0f2a63);
+  cursor: pointer;
+  opacity: .42;
+  transform: scale(.86);
+  transition: opacity .3s, transform .45s var(--vw-ease);
+}
+.vw-thumb img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.vw-thumb:hover { opacity: .85; transform: scale(.94); }
+.vw-thumb[aria-current="true"] {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 0 0 2px var(--star, #f5c93a), 0 0 18px rgba(245, 201, 58, .45);
+}
+.vw-thumb:focus-visible { outline-offset: 2px; }
+
+@media (max-height: 639px) { .vw-strip { display: none; } .vw { --vw-strip-h: 48px; } }
+
+/* ---------- aviso ---------- */
+.vw-toast {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--paper, #efe3c2);
+  color: var(--paper-ink, #2a1f14);
+  font-size: var(--t-sm, .9375rem);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .7);
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  pointer-events: none;
+  transition: opacity .3s, transform .45s var(--vw-ease);
+}
+.vw-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- tablets: plaquinha mais estreita ---------- */
+@media (max-width: 1099px) and (min-width: 760px) {
+  .vw-plaque { width: 288px; right: 24px; }
+}
+.vw.is-plaque-closed .vw-strip { right: 100px; }
+@media (min-width: 760px) {
+  .vw:not(.is-plaque-closed) .vw-strip { right: 420px; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .vw:not(.is-plaque-closed) .vw-strip { right: 360px; }
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 759px) {
+  .vw-top { inset: 0; padding: 8px 10px 0; justify-content: flex-end; align-items: flex-start; }
+  .vw-actions { gap: 4px; }
+  .vw-close { margin-left: 4px; }
+  .vw-btn--txt { padding: 0; width: 44px; }
+  .vw-lbl {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; margin: -1px;
+  }
+  .vw-count {
+    position: absolute;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .vw-top .vw-count { top: auto; }
+  .vw-nav {
+    top: auto;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    width: 48px; height: 48px;
+    margin-top: 0;
+  }
+  .vw-prev { left: 10px; }
+  .vw-next { right: 10px; }
+  .vw-strip { display: none; }
+  .vw-plaque {
+    left: 10px;
+    right: 10px;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 38vh;
+  }
+  .vw-plaque-in { padding: 18px 20px 12px; }
+  .vw-plaque::before, .vw-plaque::after { top: 8px; width: 5px; height: 5px; }
+  .vw-plaque::before { left: 8px; }
+  .vw-plaque::after { right: 8px; }
+  .vw-album { font-size: 1.2rem; }
+  .vw-title { font-size: 1.2rem; }
+  .vw-desc { font-size: .94rem; margin-top: 6px; }
+  .vw-meta { margin-top: 10px; padding-top: 8px; }
+  .vw-meta .vw-pos { display: none; }
+  .vw-plaque.no-date .vw-meta { display: none; }
+  .vw.is-plaque-closed .vw-plaque { transform: translateY(20px); }
+  .vw.is-chrome-hidden .vw-count { opacity: 0; }
+  .vw-toast { top: 62px; }
+}
+
+/* ---------- movimento reduzido: tudo instantâneo ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vw *, .vw *::before, .vw *::after, .vw-backdrop { transition: none !important; animation: none !important; }
+  .vw-progress span.is-run { animation: vw-progress 4s linear forwards !important; }
+}

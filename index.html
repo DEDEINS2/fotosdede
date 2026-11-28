@@ -1,103 +1,146 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Álbum de Fotos Perfeito</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosso álbum · Álbum dos Neneins</title>
+  <meta name="description" content="O álbum de fotos do Felipe e da Vittorya: da escola, onde tudo começou, até Monte Verde. Mais de cem lembranças guardadas num céu de Van Gogh.">
+  <meta name="theme-color" content="#081634">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23081634'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5c93a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fbeaa0' stroke-width='1.5' stroke-dasharray='5 3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/viewer.css">
+  <link rel="stylesheet" href="assets/css/album.css">
 </head>
-<body>
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <h1 class="logo">
-                    <i class="fas fa-camera-retro"></i>
-                    <span class="logo-text">
-                        Meu Álbum de Memórias
-                        <span class="logo-subtitle">✨ Momentos Inesquecíveis ✨</span>
-                    </span>
-                </h1>
-                <div class="header-actions">
-                    <a href="qrcode.html" class="qr-btn" title="Ver QR Code do Álbum">
-                        <i class="fas fa-qrcode"></i>
-                    </a>
-                    <button class="theme-toggle" id="themeToggle" title="Alternar tema">
-                        <i class="fas fa-moon"></i>
-                        <i class="fas fa-sun"></i>
-                    </button>
-                    <div class="photo-counter">
-                        <i class="fas fa-images"></i>
-                        <span id="photoCount">114</span> fotos
-                    </div>
-                </div>
-            </div>
-            <nav class="nav">
-                <button class="nav-btn active" data-filter="all">
-                    <i class="fas fa-border-all"></i> Todas
-                </button>
-                <button class="nav-btn" data-filter="viagem">
-                    <i class="fas fa-plane"></i> Viagens
-                </button>
-                <button class="nav-btn" data-filter="preferidas">
-                    <i class="fas fa-heart"></i> Preferidas
-                </button>
-            </nav>
-        </div>
-    </header>
+<body class="album-home">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <main class="main">
-        <div class="container">
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Buscar nas memórias...">
-                <button class="clear-search" id="clearSearch" style="display: none;">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="gallery-header">
-                <h2 class="gallery-title" id="galleryTitle">Todas as Fotos</h2>
-                <div class="view-toggle">
-                    <button class="view-btn active" data-view="grid" title="Visualizar em grade">
-                        <i class="fas fa-th"></i>
-                    </button>
-                    <button class="view-btn" data-view="masonry" title="Visualizar em mosaico">
-                        <i class="fas fa-th-large"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="gallery grid-view" id="gallery">
-                <!-- As fotos serão carregadas dinamicamente via JavaScript -->
-            </div>
-        </div>
-    </main>
-
-    <!-- Modal para visualização ampliada -->
-    <div class="modal" id="modal">
-        <div class="modal-content">
-            <span class="close" id="closeModal">&times;</span>
-            <img class="modal-image" id="modalImage" src="" alt="">
-            <div class="modal-nav">
-                <button class="modal-btn" id="prevBtn">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="modal-btn" id="nextBtn">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
-            <div class="modal-info">
-                <h3 class="modal-title" id="modalTitle"></h3>
-                <p class="modal-description" id="modalDescription"></p>
-            </div>
-        </div>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Álbum dos Neneins, início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#f5c93a"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#fbeaa0" stroke-width="1.6" stroke-dasharray="6 3.5" stroke-linecap="round"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#6b9be0" stroke-width="1.2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>
+        Álbum dos Neneins
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Álbum</a></li>
+        <li><a href="exposicao.html">Exposição</a></li>
+        <li><a href="cinema.html">Cinema</a></li>
+        <li><a href="qrcode.html">QR code</a></li>
+        <li><a href="https://dedeins2.github.io/">Site dos Neneins</a></li>
+      </ul>
     </div>
+  </header>
 
-    <!-- Botão de voltar ao topo -->
-    <button class="back-to-top" id="backToTop">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+  <main id="conteudo" class="page">
 
-    <script src="script.js"></script>
+    <!-- ===== herói: o céu com as fotos penduradas como estrelas ===== -->
+    <section class="hero" data-sky="hero" data-land aria-labelledby="hero-title">
+      <div class="hero-sky-photos" id="hero-photos" aria-label="Algumas lembranças no céu"></div>
+
+      <div class="hero-copy wrap">
+        <p class="hero-kicker hand" data-hero="kicker">Felipe &amp; Vittorya</p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="line"><span class="word">Nosso</span></span>
+          <span class="line"><span class="word">álbum</span></span>
+        </h1>
+        <p class="hero-lede" data-hero="lede">Um céu inteiro de lembranças, da escola onde tudo começou até a última viagem dos sonhos.</p>
+        <p class="hero-stats" data-hero="stats">
+          <span><strong id="hero-count">114</strong> fotos guardadas</span>
+          <span class="hero-stats-sep" aria-hidden="true"></span>
+          <span><strong data-days>1.664</strong> dias juntos</span>
+        </p>
+        <div class="hero-actions" data-hero="actions">
+          <a class="btn" href="#fotos">Ver as fotos</a>
+          <a class="btn btn--ghost" href="exposicao.html">Visitar a exposição</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== as salas do álbum ===== -->
+    <section class="gallery-section" id="fotos" aria-labelledby="fotos-title">
+      <div class="wrap gallery-intro">
+        <div class="gallery-intro-text">
+          <h2 id="fotos-title" class="gallery-heading">As salas do álbum</h2>
+          <p class="gallery-sub">Escolha uma sala, procure uma palavra ou toque numa foto para abrir.</p>
+        </div>
+        <div class="toolbar-tools">
+          <div class="search" role="search">
+            <label class="visually-hidden" for="busca">Buscar nas fotos</label>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="busca" type="search" placeholder="Buscar: escola, Hungria, girassóis…" autocomplete="off" spellcheck="false">
+            <button class="search-clear" id="busca-limpar" type="button" aria-label="Limpar busca" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Arrumação das fotos">
+            <button type="button" class="view-btn" data-view="mosaico" aria-pressed="true" title="Mosaico">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.2"/><rect x="12" y="4" width="9" height="7" rx="1.2"/><rect x="3" y="13" width="11" height="7" rx="1.2"/><rect x="16" y="13" width="5" height="7" rx="1.2"/></svg>
+              <span class="visually-hidden">Mosaico</span>
+            </button>
+            <button type="button" class="view-btn" data-view="grade" aria-pressed="false" title="Grade">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></svg>
+              <span class="visually-hidden">Grade</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" id="toolbar">
+        <div class="wrap toolbar-inner">
+          <div class="salas" role="group" aria-label="Salas do álbum" id="salas"></div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p class="result-count" id="contador" aria-live="polite"></p>
+        <div class="gallery" id="galeria" data-view="mosaico"></div>
+      </div>
+    </section>
+
+    <!-- ===== outras salas do museu ===== -->
+    <section class="more wrap" aria-labelledby="more-title">
+      <h2 id="more-title" class="more-heading">Mais do que um álbum</h2>
+      <div class="more-grid">
+        <a class="more-card more-card--expo" href="exposicao.html">
+          <span class="more-frame"><img src="fotos/mini/foto69.webp" alt="" width="640" height="853" loading="lazy" decoding="async" id="more-expo-img"></span>
+          <span class="more-text">
+            <span class="more-title">Exposição</span>
+            <span class="more-desc">As nossas fotos penduradas como quadros, com moldura e plaquinha, numa galeria só nossa.</span>
+            <span class="more-link">Entrar na exposição</span>
+          </span>
+        </a>
+        <a class="more-card more-card--cine" href="cinema.html">
+          <span class="more-reel" aria-hidden="true" id="more-reel"></span>
+          <span class="more-text">
+            <span class="more-title">Cinema</span>
+            <span class="more-desc">As lembranças passando uma depois da outra, como um filme da nossa história.</span>
+            <span class="more-link">Abrir a sessão</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <button class="to-top" id="topo" type="button" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="hand">Felipe &amp; Vittorya</span>
+      <span>Álbum dos Neneins, desde 9 de maio de 2022. <span data-year></span>.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/sky.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/data/fotos.js"></script>
+  <script src="assets/js/viewer.js"></script>
+  <script src="assets/js/album.js"></script>
 </body>
 </html>

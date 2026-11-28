@@ -1,440 +1,102 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Code - Álbum de Fotos</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f0c29 0%, #24243e 50%, #302b63 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #e0e6ed;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Estrelas animadas */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                radial-gradient(2px 2px at 20px 30px, #ffd700, transparent),
-                radial-gradient(2px 2px at 40px 70px, #ffed4e, transparent),
-                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
-                radial-gradient(1px 1px at 130px 80px, #ffd700, transparent),
-                radial-gradient(2px 2px at 160px 30px, #ffed4e, transparent);
-            background-repeat: repeat;
-            background-size: 200px 100px;
-            animation: sparkle 20s linear infinite;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        @keyframes sparkle {
-            from { transform: translateY(0px); }
-            to { transform: translateY(-100px); }
-        }
-
-        .container {
-            background: rgba(26, 26, 46, 0.9);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            padding: 3rem 2rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
-            border: 2px solid rgba(255, 215, 0, 0.3);
-            text-align: center;
-            max-width: 500px;
-            width: 90%;
-            position: relative;
-            z-index: 10;
-            animation: fadeInScale 0.6s ease-out;
-        }
-
-        @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .header-icon {
-            font-size: 4rem;
-            color: #ffd700;
-            margin-bottom: 1rem;
-            text-shadow: 0 0 20px #ffd700;
-            animation: cameraFlash 3s ease-in-out infinite;
-        }
-
-        @keyframes cameraFlash {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; transform: scale(1.1); }
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #ffd700;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 0 15px #ffd700;
-        }
-
-        .subtitle {
-            font-size: 1rem;
-            color: #ffed4e;
-            margin-bottom: 2rem;
-            font-weight: 300;
-            letter-spacing: 1px;
-        }
-
-        .qr-container {
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            margin: 2rem auto;
-            display: inline-block;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            animation: pulse 2s ease-in-out infinite;
-            max-width: 100%;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-        }
-
-        #qrcode {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        #qrcode img,
-        #qrcode canvas {
-            max-width: 100%;
-            height: auto !important;
-            width: auto !important;
-        }
-
-        .instructions {
-            margin-top: 2rem;
-            padding: 1.5rem;
-            background: rgba(22, 33, 62, 0.6);
-            border-radius: 15px;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-        }
-
-        .instructions h2 {
-            font-size: 1.2rem;
-            color: #ffd700;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .instructions ol {
-            text-align: left;
-            padding-left: 1.5rem;
-            line-height: 1.8;
-            color: #e0e6ed;
-        }
-
-        .instructions li {
-            margin-bottom: 0.5rem;
-        }
-
-        .link-button {
-            margin-top: 2rem;
-            padding: 1rem 2rem;
-            background: linear-gradient(45deg, #ffd700, #ffed4e);
-            color: #0f0c29;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
-        }
-
-        .link-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
-        }
-
-        .back-link {
-            position: fixed;
-            top: 2rem;
-            left: 2rem;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--text-primary), var(--star-color-2));
-            background: linear-gradient(135deg, #ffd700, #ffed4e);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #0f0c29;
-            text-decoration: none;
-            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
-            transition: all 0.3s ease;
-            z-index: 1000;
-        }
-
-        .back-link i {
-            font-size: 1.3rem;
-        }
-
-        .back-link:hover {
-            transform: scale(1.1) translateX(-5px);
-            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 2rem 1.5rem;
-                width: 95%;
-            }
-
-            .back-link {
-                top: 1.5rem;
-                left: 1.5rem;
-                width: 45px;
-                height: 45px;
-            }
-
-            .back-link i {
-                font-size: 1.1rem;
-            }
-
-            .header-icon {
-                font-size: 3rem;
-            }
-
-            h1 {
-                font-size: 1.5rem;
-            }
-
-            .subtitle {
-                font-size: 0.9rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .qr-container {
-                padding: 1.5rem;
-                margin: 1.5rem auto;
-            }
-
-            .instructions {
-                padding: 1.2rem;
-                margin-top: 1.5rem;
-            }
-
-            .instructions h2 {
-                font-size: 1rem;
-            }
-
-            .instructions ol {
-                font-size: 0.9rem;
-                padding-left: 1.2rem;
-            }
-
-            .link-button {
-                padding: 0.9rem 1.5rem;
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 1.5rem 1rem;
-                width: 95%;
-                border-radius: 20px;
-            }
-
-            .back-link {
-                top: 1rem;
-                left: 1rem;
-                width: 40px;
-                height: 40px;
-            }
-
-            .back-link i {
-                font-size: 1rem;
-            }
-
-            .header-icon {
-                font-size: 2.5rem;
-                margin-bottom: 0.8rem;
-            }
-
-            h1 {
-                font-size: 1.3rem;
-            }
-
-            .subtitle {
-                font-size: 0.8rem;
-                margin-bottom: 1rem;
-            }
-
-            .qr-container {
-                padding: 1rem;
-                margin: 1rem auto;
-            }
-
-            .instructions {
-                padding: 1rem;
-                margin-top: 1rem;
-            }
-
-            .instructions h2 {
-                font-size: 0.95rem;
-            }
-
-            .instructions ol {
-                font-size: 0.85rem;
-                padding-left: 1rem;
-                line-height: 1.6;
-            }
-
-            .instructions li {
-                margin-bottom: 0.4rem;
-            }
-
-            .link-button {
-                padding: 0.8rem 1.2rem;
-                font-size: 0.85rem;
-                margin-top: 1.5rem;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .container {
-                padding: 1rem 0.8rem;
-            }
-
-            .header-icon {
-                font-size: 2rem;
-            }
-
-            h1 {
-                font-size: 1.1rem;
-            }
-
-            .subtitle {
-                font-size: 0.75rem;
-            }
-
-            .qr-container {
-                padding: 0.8rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR code · Álbum dos Neneins</title>
+  <meta name="description" content="Escaneie o QR Code e acesse o álbum de memórias de Felipe e Vittorya.">
+  <meta name="theme-color" content="#081634">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23081634'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5c93a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fbeaa0' stroke-width='1.5' stroke-dasharray='5 3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/qrcode.css">
 </head>
 <body>
-    <a href="index.html" class="back-link" title="Voltar ao Álbum">
-        <i class="fas fa-arrow-left"></i>
-    </a>
-    
-    <div class="container">
-        <i class="fas fa-camera-retro header-icon"></i>
-        <h1>Escaneie o QR Code</h1>
-        <p class="subtitle">✨ Acesse Nosso Álbum de Memórias ✨</p>
-        
-        <div class="qr-container">
-            <div id="qrcode"></div>
-        </div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div data-sky="ambient" data-fixed></div>
 
-        <div class="instructions">
-            <h2>
-                <i class="fas fa-info-circle"></i>
-                Como usar
-            </h2>
-            <ol>
-                <li>Abra a câmera do seu celular</li>
-                <li>Aponte para o QR Code acima</li>
-                <li>Toque na notificação que aparecer</li>
-                <li>Aproveite as memórias! 📸</li>
-            </ol>
-        </div>
-
-        <a href="https://dedeins2.github.io/fotosdede/" class="link-button" target="_blank">
-            <i class="fas fa-external-link-alt"></i>
-            Abrir Álbum Diretamente
-        </a>
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Álbum dos Neneins, início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#f5c93a"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#fbeaa0" stroke-width="1.6" stroke-dasharray="6 3.5" stroke-linecap="round"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#6b9be0" stroke-width="1.2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>
+        Álbum dos Neneins
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Álbum</a></li>
+        <li><a href="exposicao.html">Exposição</a></li>
+        <li><a href="cinema.html">Cinema</a></li>
+        <li><a href="qrcode.html">QR code</a></li>
+        <li><a href="https://dedeins2.github.io/">Site dos Neneins</a></li>
+      </ul>
     </div>
+  </header>
 
-    <!-- QRCode.js Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script>
-        // Determinar tamanho do QR Code baseado no tamanho da tela
-        function getQRSize() {
-            const width = window.innerWidth;
-            if (width <= 360) return 180;
-            if (width <= 480) return 220;
-            if (width <= 768) return 240;
-            return 256;
-        }
+  <main id="conteudo" class="page qr-page">
+    <div class="wrap qr-layout">
+      <figure class="piece" data-enter style="--d:0">
+        <div class="collage" id="collage" aria-hidden="true"></div>
+        <div class="frame">
+          <div class="mat">
+            <div class="qr" id="qrcode" role="img" aria-label="QR code que abre o Álbum dos Neneins em dedeins2.github.io/fotosdede"></div>
 
-        // Gerar QR Code
-        const qrSize = getQRSize();
-        new QRCode(document.getElementById("qrcode"), {
-            text: "https://dedeins2.github.io/fotosdede/",
-            width: qrSize,
-            height: qrSize,
-            colorDark: "#0f0c29",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
-        });
+          </div>
+          <svg class="wax" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 4c6 0 8 5 13 7s10-2 14 3 0 10 3 14 9 6 9 13-5 8-6 13 3 10-1 14-10 2-14 5-4 10-10 11-9-3-14-3-9 5-14 3-4-9-8-11-10 0-13-5 2-9 0-14-7-8-6-14 7-7 8-12-3-10 1-14 9-1 13-4 4-10 10-11 8 3 12 3z" fill="#f5c93a"/>
+              <circle cx="50" cy="50" r="27" fill="none" stroke="#a87410" stroke-width="1.4" stroke-dasharray="3 3.5" opacity=".75"/>
+              <path d="M50 30l5.2 13.4 14.3.8-11.1 9 3.7 13.9L50 59.3l-12.1 7.8 3.7-13.9-11.1-9 14.3-.8z" fill="#9a6a10" opacity=".9"/>
+            </svg>
+        </div>
+        <figcaption class="plaque">
+          <span class="plaque__title">Nosso Álbum de Memórias</span>
+          <span class="plaque__sub">Felipe &amp; Vittorya, desde 9 de maio de 2022</span>
+        </figcaption>
+      </figure>
 
-        // Regenerar QR Code ao redimensionar a janela
-        let resizeTimer;
-        window.addEventListener('resize', function() {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(function() {
-                const newSize = getQRSize();
-                const qrElement = document.getElementById("qrcode");
-                if (qrElement.querySelector('canvas') || qrElement.querySelector('img')) {
-                    const currentSize = qrElement.querySelector('canvas')?.width || 
-                                      qrElement.querySelector('img')?.width;
-                    
-                    if (currentSize !== newSize) {
-                        qrElement.innerHTML = '';
-                        new QRCode(qrElement, {
-                            text: "https://dedeins2.github.io/fotosdede/",
-                            width: newSize,
-                            height: newSize,
-                            colorDark: "#0f0c29",
-                            colorLight: "#ffffff",
-                            correctLevel: QRCode.CorrectLevel.H
-                        });
-                    }
-                }
-            }, 250);
-        });
-    </script>
+      <div class="qr-copy">
+        <p class="hand qr-copy__kicker" data-enter style="--d:120">para guardar no celular</p>
+        <h1 data-enter style="--d:180">Escaneie o QR Code</h1>
+        <p class="qr-copy__sub" data-enter style="--d:240">Acesse Nosso Álbum de Memórias</p>
+
+        <section class="howto" data-enter style="--d:320" aria-labelledby="howto-title">
+          <h2 id="howto-title">Como usar</h2>
+          <ol>
+            <li>Abra a câmera do seu celular</li>
+            <li>Aponte para o QR Code</li>
+            <li>Toque na notificação que aparecer</li>
+            <li>Aproveite as memórias!</li>
+          </ol>
+        </section>
+
+        <div class="qr-actions" data-enter style="--d:400">
+          <button class="btn" type="button" id="download">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+            Baixar QR code
+          </button>
+          <button class="btn btn--ghost" type="button" id="share">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>
+            Compartilhar
+          </button>
+          <a class="qr-direct" href="https://dedeins2.github.io/fotosdede/" target="_blank" rel="noopener">Abrir Álbum Diretamente</a>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="hand">Felipe &amp; Vittorya</span>
+      <span>Álbum dos Neneins, desde 9 de maio de 2022. <span data-year></span>.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/sky.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/data/fotos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="assets/js/qrcode.js"></script>
 </body>
 </html>
-

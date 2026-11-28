@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exposição Neneins · Álbum dos Neneins</title>
+  <meta name="description" content="Exposição Neneins: as fotos do Felipe e da Vittorya penduradas como num museu, em sete salas, da exposição Van Gogh em SP até Monte Verde.">
+  <meta name="theme-color" content="#081634">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23081634'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5c93a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fbeaa0' stroke-width='1.5' stroke-dasharray='5 3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/viewer.css">
+  <link rel="stylesheet" href="assets/css/exposicao.css">
+</head>
+<body class="expo">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div data-sky="ambient" data-fixed></div>
+
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Álbum dos Neneins, início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#f5c93a"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#fbeaa0" stroke-width="1.6" stroke-dasharray="6 3.5" stroke-linecap="round"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#6b9be0" stroke-width="1.2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>
+        Álbum dos Neneins
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Álbum</a></li>
+        <li><a href="exposicao.html">Exposição</a></li>
+        <li><a href="cinema.html">Cinema</a></li>
+        <li><a href="qrcode.html">QR code</a></li>
+        <li><a href="https://dedeins2.github.io/">Site dos Neneins</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page">
+
+    <!-- ============ hall de entrada: o cartaz ============ -->
+    <section class="hall" aria-labelledby="hall-titulo">
+      <div class="wrap hall-grid">
+        <div class="cartaz">
+          <p class="cartaz-pre" data-enter style="--d:100">O Álbum dos Neneins apresenta</p>
+          <h1 id="hall-titulo" class="cartaz-titulo">
+            <span class="linha" data-enter style="--d:220">Exposição</span>
+            <span class="linha linha--b" data-enter style="--d:380">Neneins</span>
+          </h1>
+          <p class="cartaz-sub" data-enter style="--d:560">uma mostra de memórias, desde 2022</p>
+          <dl class="cartaz-ficha" data-enter style="--d:720">
+            <div><dt>Salas</dt><dd>sete, do Van Gogh a Monte Verde</dd></div>
+            <div><dt>Acervo</dt><dd><span data-acervo>114</span> fotografias</dd></div>
+            <div><dt>Em cartaz</dt><dd>há <span data-days>1.300</span> dias, sem data para fechar</dd></div>
+          </dl>
+          <a class="btn cartaz-cta" href="#sala-vangogh" data-enter style="--d:860">Entrar na primeira sala</a>
+        </div>
+
+        <div class="cartaz-obra" data-enter style="--d:300">
+          <div class="cartaz-luz" aria-hidden="true"></div>
+          <figure class="cartaz-quadro">
+            <button type="button" class="moldura moldura--gilt" data-photo-id="36" data-cartaz aria-label="Ampliar a foto: exposição van gogh com a neneim em SP">
+              <span class="tela"><img src="fotos/mini/foto36.webp" width="480" height="843" alt="exposição van gogh com a neneim em SP" decoding="async" fetchpriority="high"></span>
+            </button>
+          </figure>
+
+          <div class="ingresso" aria-label="Ingresso da exposição, válido para Felipe e Vittorya">
+            <div class="ingresso-corpo">
+              <p class="ingresso-tipo">Ingresso</p>
+              <p class="ingresso-nome">Exposição Neneins</p>
+              <p class="ingresso-para">válido para <span class="hand">Felipe &amp; Vittorya</span></p>
+            </div>
+            <div class="ingresso-canhoto">
+              <p>admite</p>
+              <p class="ingresso-dois">2</p>
+              <p class="ingresso-serie">nº 090522</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="planta wrap" aria-label="Planta da exposição">
+        <p class="planta-titulo">Planta da exposição <span class="hand">siga a ordem das salas, ou não</span></p>
+        <ol class="portas" data-portas></ol>
+      </nav>
+    </section>
+
+    <!-- ============ salas (as obras são penduradas por exposicao.js) ============ -->
+    <div class="salas" data-salas>
+
+      <section class="sala sala--vangogh" id="sala-vangogh" data-album="vangogh" aria-labelledby="t-vangogh">
+        <div class="sala-pin">
+          <div class="sala-rotulo" aria-hidden="true"><span class="sala-rotulo-nome"></span><span class="sala-progresso"><i></i></span></div>
+          <header class="sala-intro">
+            <p class="sala-num">Sala 1</p>
+            <h2 class="sala-nome" id="t-vangogh">Exposição Van Gogh em SP</h2>
+            <p class="sala-texto">Toda exposição começa em outra. Esta começa no dia em que os dois entraram juntos nas pinturas de Vincent van Gogh, em São Paulo: o céu girando, os girassóis, o terraço do café aceso. É desse céu que este álbum foi pintado.</p>
+            <p class="sala-conta" data-conta></p>
+            <p class="sala-dica hand">continue rolando: a parede anda com você</p>
+          </header>
+          <div class="sala-parede" data-parede></div>
+        </div>
+      </section>
+
+      <section class="sala sala--escola" id="sala-escola" data-album="escola" aria-labelledby="t-escola">
+        <div class="sala-pin">
+          <div class="sala-rotulo" aria-hidden="true"><span class="sala-rotulo-nome"></span><span class="sala-progresso"><i></i></span></div>
+          <header class="sala-intro">
+            <p class="sala-num">Sala 2</p>
+            <h2 class="sala-nome" id="t-escola">Neneins na escola</h2>
+            <p class="sala-texto">Onde tudo começou. Foi na escola que os dois se conheceram, e foi em 9 de maio de 2022 que começaram a namorar. As obras mais antigas do acervo estão nesta parede.</p>
+            <p class="sala-conta" data-conta></p>
+          </header>
+          <div class="sala-parede" data-parede></div>
+        </div>
+      </section>
+
+      <section class="sala sala--nos" id="sala-nos" data-album="nos" aria-labelledby="t-nos">
+        <div class="sala-pin">
+          <div class="sala-rotulo" aria-hidden="true"><span class="sala-rotulo-nome"></span><span class="sala-progresso"><i></i></span></div>
+          <header class="sala-intro">
+            <p class="sala-num">Sala 3</p>
+            <h2 class="sala-nome" id="t-nos">Nosso dia a dia</h2>
+            <p class="sala-texto">A maior sala do acervo não tem viagem nem palco. Tem a casa da neneim, o pastel no centro, o dia da habilitação, as ligações e os sorrisos de sempre. Aqui está pendurada só uma parte; o resto continua no álbum.</p>
+            <p class="sala-conta" data-conta></p>
+          </header>
+          <div class="sala-parede" data-parede></div>
+        </div>
+      </section>
+
+      <section class="sala sala--saopaulo" id="sala-saopaulo" data-album="saopaulo" aria-labelledby="t-saopaulo">
+        <div class="sala-pin">
+          <div class="sala-rotulo" aria-hidden="true"><span class="sala-rotulo-nome"></span><span class="sala-progresso"><i></i></span></div>
+          <header class="sala-intro">
+            <p class="sala-num">Sala 4</p>
+            <h2 class="sala-nome" id="t-saopaulo">Passeios em São Paulo</h2>
+            <p class="sala-texto">A cidade grande vista de mãos dadas: o elevador na Liberdade, o lanche da Hello Kitty, os doces do LULU candy e um mc donalds no meio do caminho.</p>
+            <p class="sala-conta" data-conta></p>
+          </header>
+          <div class="sala-parede" data-parede></div>
+        </div>
+      </section>
+
+      <section class="sala sala--hungria" id="sala-hungria" data-album="hungria" aria-labelledby="t-hungria">
+        <div class="sala-pin">
+          <div class="sala-rotulo" aria-hidden="true"><span class="sala-rotulo-nome"></span><span class="sala-progresso"><i></i></span></div>
+          <header class="sala-intro">
+            <p class="sala-num">Sala 5</p>
+            <h2 class="sala-nome" id="t-hungria">Show do Hungria</h2>
+            <p class="sala-texto">A trilha sonora do casal tem nome: <em>Amor e Fé</em>, do Hungria. Esta sala guarda a noite em que os dois foram ouvir de perto quem canta a música deles.</p>
+            <p class="sala-conta" data-conta></p>
+          </header>
+          <div class="sala-parede" data-parede></div>
+        </div>
+      </section>
+
+      <section class="sala sala--campos" id="sala-campos" data-album="campos" aria-labelledby="t-campos">
+        <div class="sala-pin">
+          <div class="sala-rotulo" aria-hidden="true"><span class="sala-rotulo-nome"></span><span class="sala-progresso"><i></i></span></div>
+          <header class="sala-intro">
+            <p class="sala-num">Sala 6</p>
+            <h2 class="sala-nome" id="t-campos">Campos do Jordão</h2>
+            <p class="sala-texto">Uma viagem que começa no busão e segue pela entrada da cidade, a cachoeira e um fondue. A estrada entra no acervo.</p>
+            <p class="sala-conta" data-conta></p>
+          </header>
+          <div class="sala-parede" data-parede></div>
+        </div>
+      </section>
+
+      <section class="sala sala--monteverde" id="sala-monteverde" data-album="monteverde" aria-labelledby="t-monteverde">
+        <div class="sala-pin">
+          <div class="sala-rotulo" aria-hidden="true"><span class="sala-rotulo-nome"></span><span class="sala-progresso"><i></i></span></div>
+          <header class="sala-intro">
+            <p class="sala-num">Sala 7</p>
+            <h2 class="sala-nome" id="t-monteverde">Monte Verde, MG</h2>
+            <p class="sala-texto">A sala mais nova, de 7 de dezembro de 2025. Mais uma viagem dos sonhos, como eles mesmos escreveram, e a prova de que esta exposição continua sendo montada.</p>
+            <p class="sala-conta" data-conta></p>
+          </header>
+          <div class="sala-parede" data-parede></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ saída: livro de visitas ============ -->
+    <section class="saida" aria-labelledby="saida-titulo">
+      <div class="wrap saida-grid">
+        <div class="saida-texto">
+          <p class="saida-pre">Saída</p>
+          <h2 id="saida-titulo">Obrigado pela visita</h2>
+          <p>A Exposição Neneins está em cartaz desde 9 de maio de 2022 e não tem data para fechar. Novas salas são abertas a cada passeio.</p>
+          <div class="saida-acoes">
+            <a class="btn" href="index.html">Ver o álbum completo</a>
+            <a class="btn btn--ghost" href="https://dedeins2.github.io/">Ir para o site dos Neneins</a>
+          </div>
+        </div>
+
+        <div class="livro" aria-label="Livro de visitas">
+          <p class="livro-titulo">Livro de visitas</p>
+          <ol class="livro-linhas">
+            <li><span class="hand">Felipe &amp; Vittorya estiveram aqui</span><span class="livro-data">9 de maio de 2022</span></li>
+            <li><span class="hand">e voltaram, de novo e de novo</span><span class="livro-data"><span data-days>1.300</span> dias depois</span></li>
+            <li><span class="hand livro-vazio">sua assinatura cabe aqui</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="hand">Felipe &amp; Vittorya</span>
+      <span>Álbum dos Neneins, desde 9 de maio de 2022. <span data-year></span>.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/sky.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/data/fotos.js"></script>
+  <script src="assets/js/viewer.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/exposicao.js"></script>
+</body>
+</html>
